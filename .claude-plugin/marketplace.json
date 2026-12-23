@@ -1,0 +1,12 @@
+{
+  "name": "it-experts",
+  "owner": { "name": "IT Experts" },
+  "description": "Claude skills made by IT Experts",
+  "plugins": [
+    {
+      "name": "building-instructions",
+      "source": "./",
+      "description": "Turns photos or a video of a LEGO or robot build into IT Experts building instructions: preview first, then a PDF"
+    }
+  ]
+}

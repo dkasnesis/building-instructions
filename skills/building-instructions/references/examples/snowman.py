@@ -1,0 +1,101 @@
+# Snowman on skis, 127 pieces. Model by Roboinstruction (youtube.com/watch?v=p1PSHe5LNCw), redrawn step by step. Colours are LDraw numbers.
+from dsl import *
+W,K,LB,DB,OR,AZ,LI,GR,RD,TN,TB,YE=15,0,71,72,191,322,27,2,4,19,41,14
+m=Model();B="base";F=-40
+m.step(B,[P("21980",W,0,0,0)])
+zR=M(x="z",y="y")
+m.step(B,[P("2780",K,-20,26,-20,zR),P("2780",K,20,26,-20,zR)])
+m.step(B,[P("3701",LI,0,16,-30)])
+m.step(B,[P("3700",LI,0,16,-50),P("32270",K,0,26,-70),P("87083",DB,0,26,-40,M(x="-z",y="y"))])
+m.step(B,[P("3020",OR,0,40,-40)])
+m.step(B,[P("3701",LI,-30,16,-80,90),P("3701",LI,30,16,-80,90)])
+m.step(B,[P("3001",AZ,0,-8,-40)])
+gx=M(z="x",y="y")
+m.step(B,[P("4265c",YE,5,26,-100,gx),P("3713",LB,-10,26,-100,gx),P("3706",K,0,26,-100),P("32198",TN,13,26,-100,gx)],az=40)
+m.step(B,[P("4286",OR,-30,-8,-110,180),P("4286",OR,30,-8,-110,180)])
+m.step(B,[P("3020",OR,0,-8,0)])
+m.step(B,[P("3001",AZ,0,-32,-100)])
+m.step(B,[P("42022",TB,-30,-32,-60,180),P("42022",TB,30,-32,-60,180)])
+WN="Οι τρύπες στις δύο ρόδες πρέπει να ταιριάζουν"
+m.step(B,[P("4185",TB,45,26,-100,gx),P("4185",TB,55,26,-100,gx)],note=WN)
+m.step(B,[P("4185",TB,-45,26,-100,gx),P("4185",TB,-55,26,-100,gx)],az=40,note=WN)
+m.step(B,[P("3023",W,-30,-40,-80,90),P("3023",W,30,-40,-80,90),P("3020",OR,0,-40,-40)])
+m.step(B,[P("4286",OR,-30,-64,-30),P("4286",OR,30,-64,-30)])
+m.step(B,[P("18674",W,0,-40,-100),P("92013",TB,0,-64,-40,M(x="z",y="y"))])
+def ski(nm,s,az=-40):
+    # s=+1: pin points -x (ski on +x side)
+    m.step(nm,[P("3003",AZ,0,-24,100),P("4282",K,0,0,0,90)],az)
+    pin=M(z="x" ,y="y") if s>0 else M(z="-x",y="y")
+    m.step(nm,[P("3700",LI,10*s,-24,60,90),P("2458",DB,-10*s,-24,60,pin)],az)
+    m.step(nm,[P("92013",TB,0,-24,20,M(x="-z",y="y"))],az)
+    m.step(nm,[P("3023",W,0,-32,10),P("3743",W,-10,-32,60,90),P("3743",W,10,-32,60,90)],az)
+    m.step(nm,[P("85984",OR,0,0,-150,180)],az)
+ski("skiR",1)
+m.attach(B,"skiR",I,(80,50,-177.3),note="Ο πίρος μπαίνει στην τρύπα της ρόδας")
+ski("skiL",-1)
+m.attach(B,"skiL",I,(-80,50,-142.7),az=40,note="Ο πίρος μπαίνει στην τρύπα της ρόδας")
+H="body"
+hub=[P("19071c01",LB,0,0,0)]
+FL=dict(flip=True)
+m.step(H,hub+[P("3665",OR,-10,72,-70),P("3665",OR,10,72,-70)],az=-140,**FL)
+m.step(H,[P("3003",K,0,72,-40),P("3003",K,0,72,0)],az=-140,**FL)
+m.step(H,[P("57909",DB,0,72,60,M(x="z",y="y"))],az=-140,**FL)
+m.step(H,[P("3034",GR,0,96,0,90)],az=-140,**FL)
+m.step(H,[P("3004",AZ,0,48,-90),P("44728",W,0,40,-90)],az=40)
+m.step(H,[P("6141",K,x,16,z) for x in(-50,50) for z in(-30,30)],az=40)
+m.step(H,[P("3666",W,x,8,0,90) for x in(-50,50)],az=40)
+m.step(H,[P("93273",AZ,x,8,0) for x in(-50,50)],az=40)
+# arm A (local -x)
+c,s=math.cos(math.radians(22.5)),math.sin(math.radians(22.5))
+RA=M(x="z",y="y");
+wA=np.array([-90,34,0.]);aA=np.array([-90,34,-20.]);d=np.array([-c,-s,0]);lA=aA+60*d
+A="arm";tilt=dict(az=150,el=35)
+PC=P
+m.step(A,[P("32013",W,*wA,RA),P("2780",K,-90,34,-10,M(x="z",y="y"))],**tilt)
+m.step(A,[P("32016",AZ,*aA,RA)],**tilt)
+RL=Rz(22.5)@RA
+m.step(A,[P("32062",RD,*(aA+30*d),M(x=d,z="z")),P("32192",LI,*lA,RL)],**tilt)
+m.step(A,[P("3749",TN,-60,34,0,M(x="-x",y="y")),P("3749",TN,-60,34,-20,M(x="-x",y="y"))],**tilt)
+m.attach(H,A,I,(0,0,0),az=140,el=30)
+m.step(H,[P("3749",TN,60,34,-20)],az=-140,el=30)
+RB=M(y="-z",z="x");aB=np.array([90,34,-20.]);dB=np.array([c,0,s])
+Rot=M(x=dB,y="y")
+m.step(H,[P("32016",AZ,*aB,RB),P("32062",RD,*(aB+30*dB),M(x=dB,y="y")),P("32192",LI,*(aB+60*dB),Rot@RB)],az=-140,el=30)
+R=np.array([[-1,0,0],[0,0,1],[0,1,0]],float);ball=np.array([0,82,100.]);so=np.array([0,-54,0.])
+hubT=so-R@ball
+m.attach(B,H,R,hubT,az=150,el=22,note="Πρώτα σύνδεσε το καλώδιο του μοτέρ στο Smarthub",baz=40)
+# head (up = -z)
+E="head"
+m.step(E,[P("3710",W,0,-8,-30),P("3710",W,0,-8,30),P("3010",AZ,-30,0,0,90),P("3010",AZ,30,0,0,90)])
+m.step(E,[P("3666",W,0,-8,-10),P("3666",W,0,-8,10)])
+m.step(E,[P("3004",AZ,0,0,30),P("4287",LI,-10,0,-30,180),P("4287",LI,10,0,-30,180)],az=-40,**FL)
+m.step(E,[P("3023",W,-20,24,30),P("3023",W,20,24,30)],az=-40,**FL)
+up=M(y="z",z="y")if 0 else M(y="z",z="-y",x=None) if 0 else None
+RW=M(x="x",y="z")  # part top(-y)->-z ; local z -> -y
+RW1=RW if (RW@np.array([0,0,-1.]))[1]<0 else RW@Ry(180)
+m.step(E,[P("87087",W,-10,34,-40,RW1),P("87087",W,10,34,-40,RW1),P("32064b",DB,0,34,-16,RW1)],az=-40,**FL)
+m.step(E,[P("3710",W,50,0,0,90),P("3004",AZ,50,8,-20,90),P("3004",AZ,50,8,20,90)],az=-40,**FL)
+m.step(E,[P("3710",W,-50,0,0,90),P("3004",AZ,-50,8,-20,90),P("3004",AZ,-50,8,20,90)],az=40,**FL)
+m.step(E,[P("3749",TN,0,44,-6,M(x="-y",z="z")),P("32013",W,0,54,-6,M(x="y",z="-z"))],az=-40,**FL)
+m.step(E,[P("3069b",AZ,0,-24,30),P("44728",W,0,-16,30,180)],az=140)
+m.step(E,[P("14769p01",W,20,-16,-20,-90),P("14769p01",W,-20,-16,-20,0),P("15279",GR,0,-16,0,180)],az=140)
+T="hat"
+m.step(T,[P("60474",AZ,0,0,0)]+[P("60481",LB,10*q,-48,z,M(z="-x" if q>0 else "x",y="y")) for q in(1,-1) for z in(10,30)],az=220)
+m.step(T,[P("15535",DB,0,-56,20)],az=220)
+up=M(x="x",y="z")
+m.attach(E,T,up,(0,24,-48),az=0,el=0,up=True,baz=220)
+RH=R;hh=np.array([0,6,-128.])
+m.attach(B,E,R,R@hh+hubT,az=150,el=22,note="Βάλε το κεφάλι προσεκτικά: ο σύνδεσμος μπαίνει ανάμεσα στα κουμπιά",baz=150)
+Q="tree"
+m.step(Q,[P("60474",AZ,0,0,0),P("3941",TB,0,-24,0),P("3941",TB,0,-48,0)],az=140)
+cs=lambda x,z,dr:P("50950",LI,x,-24,z,dr)
+m.step(Q,[P("50950",LI,-10,-24,50,180),P("50950",LI,10,-24,-50,0),P("4287",LI,30,-24,10,M(z="-x",y="y")),P("4287",LI,-30,-24,-10,M(z="x",y="y"))],az=140)
+m.step(Q,[P("3040b",LI,10,-72,10,M(z="-x",y="y")),P("3040b",LI,-10,-72,10,180),P("3040b",LI,-10,-72,-10,M(z="x",y="y")),P("3040b",LI,10,-72,-10,0)],az=140)
+m.step(Q,[P("4032b",GR,0,-104,0),P("3941",TB,0,-96,0)],az=140)
+m.step(Q,[P("3062b",47,0,-128,0),P("4727",GR,0,-152,0)],az=140)
+m.step(Q,[P("44294",LB,0,16,0,M(x="y",z="z"))],az=140)
+hubToWorld=lambda it:X(it,R,hubT)
+tr=X(m.a[Q],up,(lA[0],lA[1],-38))
+m.attach(B,m.a[Q],R@up,R@np.array([lA[0],lA[1],-38.])+hubT,az=-35,el=18,baz=140)
+m.step(B,[],az=-35,el=18,box=[],final=True)
+HERO=(-35,22);SIDES=[(35,20),(145,24)]   # views (turn, height) for the cover

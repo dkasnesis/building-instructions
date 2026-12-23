@@ -1,0 +1,6 @@
+{
+  "name": "building-instructions",
+  "description": "Turns photos or a video of a LEGO or robot build into IT Experts building instructions: preview first, then a PDF",
+  "author": { "name": "IT Experts" },
+  "repository": "https://github.com/dkasnesis/building-instructions"
+}
